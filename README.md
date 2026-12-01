@@ -16,6 +16,10 @@ ByteCast is the **employee pulse** for AeroVista collaborators: what's new, what
 - Continue / Playlist: `seed_bytecast.html`
 - Seed Builder Studio: `episodes/seed_builder_studio/index.html`
 
+## Summit Learning workspace
+
+[Open Summit Learning](summit-learning/index.html) — a summit-themed guided learning and progress workspace. See [setup and progress notes](summit-learning/README.md).
+
 ## Docs and governance
 - Docs index: `docs/README.md`
 - App shells and ownership: `docs/APP_SHELLS.md`
