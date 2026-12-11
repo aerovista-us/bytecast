@@ -415,6 +415,19 @@
       "canon_path": "docs",
       "launch_label": "Open docs",
       "home_featured": true
+    },
+    {
+      "id": "summit_learning",
+      "name": "Summit Learning · Your climb",
+      "description": "Follow your ByteCast checkpoints, resume lessons, and see earned milestones.",
+      "owner": "Summit Learning — AeroVista",
+      "category": "app",
+      "series_id": "golden_path_day1",
+      "sequence": 1.5,
+      "path": "../../summit-learning/index.html",
+      "canon_path": "summit-learning",
+      "launch_label": "View your climb",
+      "home_featured": true
     }
   ]
 }

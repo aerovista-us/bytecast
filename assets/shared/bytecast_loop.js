@@ -486,6 +486,7 @@
       // Fallback: infer root by known top-level folders (works for local server and nested hosting).
       const known = new Set([
         "episodes",
+        "summit-learning",
         "training_hub",
         "seed_builder_studio",
         "aerovista_offer_pack",
