@@ -1,4 +1,10 @@
 (() => {
+  // Contextual return belongs to the learning shell, not individual lessons.
+  const engineScript = document.currentScript;
+  if (engineScript && new URL(location.href).searchParams.get("from") === "summit") {
+    const addReturn = () => { const script = document.createElement("script"); script.src = new URL("summit-return.js", engineScript.src).href; document.body.append(script); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addReturn, {once:true}); else addReturn();
+  }
   const WORKFLOW_V1_KEY = "bytecast.workflow.v1";
   const WORKFLOW_V2_BASE_KEY = "bytecast.workflow.v2";
   const BADGES_KEY = "bytecast.badges.v1";
