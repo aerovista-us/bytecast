@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
-const html=fs.readFileSync(__dirname+'/index.html','utf8');
+const html=fs.readFileSync(__dirname+'/practice.html','utf8');
 const source=html.split('<script>')[1].split('function dayKey')[0];
 function boot(raw=null,failWrite=false){let stored=raw,writes=0;const elements={};const c=vm.createContext({document:{getElementById:id=>elements[id]||(elements[id]={})},localStorage:{getItem:()=>stored,setItem:(_,v)=>{if(failWrite)throw Error('quota');stored=v;writes++;}},URL,Blob,setTimeout});vm.runInContext(source,c);return {run:s=>vm.runInContext(s,c),stored:()=>stored,writes:()=>writes};}
 test('legacy backup retains completion and activity draft',()=>{const c=boot();assert.equal(c.run("validateState({...defaults(),completed:{onboard:[0,1]},drafts:{'onboard:2':{answer:'1',note:'unfinished'}}}).drafts['onboard:2'].note"),'unfinished');});
