@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091725">
+<meta name="description" content="SUM-SEC-001: five practical application security exercises in the isolated Summit Learning lab.">
+<title>SUM-SEC-001 | ByteCast</title>
+<style>
+:root{color-scheme:dark;--bg:#08121c;--panel:#102536;--panel2:#153449;--line:#315064;--ink:#edf6fc;--muted:#a9bdca;--gold:#f5bd62;--mint:#5ce0c5;--blue:#7fc9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 0,#1b3b50 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--mint)}button{font:inherit}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0 22px;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:1.5px}.top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{text-decoration:none}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-size:11px;font-weight:800}.hero{padding:48px 0 34px;max-width:850px}.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;letter-spacing:-2px;margin:10px 0 18px}.hero p{color:var(--muted);font-size:1.08rem;max-width:760px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.chip{border:1px solid var(--line);border-radius:30px;padding:5px 11px;color:var(--muted);font-size:12px}.chip.gold{color:var(--gold);border-color:#856b40}.panel{background:linear-gradient(145deg,var(--panel),#0d1e2c);border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0}.panel h2{margin:0 0 10px}.panel p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}.lesson{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;display:flex;flex-direction:column;gap:9px}.lesson .num{color:var(--gold);font:700 12px monospace;letter-spacing:1px}.lesson h3{margin:0;font-size:18px}.lesson p{color:var(--muted);margin:0;flex:1}.lesson a,.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:750}.lesson a,.primary{background:var(--gold);color:#19202a}.secondary{background:#1a3c50;color:var(--ink);border:1px solid var(--line)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.warning{border-left:4px solid var(--gold);background:#292417;padding:13px 16px;border-radius:5px;color:#f3e5c4}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:step}.step{background:var(--panel2);padding:14px;border-radius:10px}.step strong{display:block;color:var(--gold)}.muted{color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0;color:var(--muted);font-size:13px}code{background:#07111a;border:1px solid var(--line);border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}@media(max-width:620px){.wrap{padding:17px}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:32px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">AEROVISTA <span class="muted">/ BYTECAST</span></div><nav aria-label="Course navigation"><a href="../../training_hub/index.html">Training Hub</a><a href="../../../seed_bytecast.html">ByteCast Home</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">Summit Learning · Application Security</p>
+<h1>SUM-SEC-001<br>Application Security Fundamentals</h1>
+<p>Learn to identify common application security failures, reproduce their impact in a controlled fixture, choose a safer implementation, and verify the correction with evidence.</p>
+<div class="chips"><span class="chip gold">Case Study 001 · Jumper audit</span><span class="chip">5 practical labs</span><span class="chip">Beginner → intermediate</span><span class="chip">Instructor-reviewed pilot</span></div>
+<div class="actions"><a class="primary" href="#lessons">Explore the course</a><a class="secondary" href="http://127.0.0.1:18790/">Open local lab</a></div>
+</section>
+<section class="panel">
+<h2>What you will be able to do</h2>
+<div class="grid">
+<div><strong>Recognize unsafe trust boundaries</strong><p>Explain why browser context, stored state, injected markup and third-party code cannot be trusted by default.</p></div>
+<div><strong>Compare secure alternatives</strong><p>Choose sandbox restrictions, explicit operations, safe DOM APIs, server authorization and dependency integrity controls.</p></div>
+<div><strong>Prove the fix</strong><p>Run controlled browser retests, capture the observed result and prepare a concise evidence-backed remediation note.</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>Course route</h2>
+<div class="steps">
+<div class="step"><strong>01 · Orient</strong>Review the authorized Jumper case-study context and lab rules.</div>
+<div class="step"><strong>02 · Demonstrate</strong>Run each fixed vulnerable fixture.</div>
+<div class="step"><strong>03 · Remediate</strong>Compare the secure reference implementation.</div>
+<div class="step"><strong>04 · Retest</strong>Confirm the expected secure result and export evidence.</div>
+<div class="step"><strong>05 · Reflect</strong>Explain the trust boundary and submit results for instructor review.</div>
+</div>
+</section>
+<section id="lessons">
+<p class="eyebrow">Five practical exercises</p>
+<h2>Course modules</h2>
+<div class="grid">
+<article class="lesson" id="lab-01"><span class="num">LAB 01</span><h3>iframe sandbox isolation</h3><p>Compare same-origin scripted frames with an opaque-origin sandbox. Understand the danger of combining <code>allow-scripts</code> and <code>allow-same-origin</code> for untrusted content.</p><a href="http://127.0.0.1:18790/exercise.html#iframe">Launch Lab 01</a></article>
+<article class="lesson" id="lab-02"><span class="num">LAB 02</span><h3>eval and new Function</h3><p>Observe dynamic execution and replace it with an explicit, constrained operation map.</p><a href="http://127.0.0.1:18790/exercise.html#eval">Launch Lab 02</a></article>
+<article class="lesson" id="lab-03"><span class="num">LAB 03</span><h3>innerHTML and XSS</h3><p>See how untrusted markup becomes executable DOM and compare it with safe text rendering.</p><a href="http://127.0.0.1:18790/exercise.html#html">Launch Lab 03</a></article>
+<article class="lesson" id="lab-04"><span class="num">LAB 04</span><h3>Browser storage and identity</h3><p>Demonstrate why localStorage cannot establish identity or authorize a protected action.</p><a href="http://127.0.0.1:18790/exercise.html#storage">Launch Lab 04</a></article>
+<article class="lesson" id="lab-05"><span class="num">LAB 05</span><h3>Third-party dependency integrity</h3><p>Compare an unverified script with an integrity-checked, approved local fixture.</p><a href="http://127.0.0.1:18790/exercise.html#dependency">Launch Lab 05</a></article>
+</div>
+</section>
+<section class="panel">
+<h2>Launch and access</h2>
+<div class="warning">The interactive lab is intentionally isolated and is not publicly exposed. Before launching, establish the instructor-approved private SSH tunnel to NXCore-Mini. Then open <code>http://127.0.0.1:18790/</code>. If the page does not load, the tunnel is not active or lab access has not been granted.</div>
+<p>Do not test production Jumper, enter real credentials, paste arbitrary payloads, or scan any target outside the supplied local fixtures. The exercises are synthetic and use no production data.</p>
+</section>
+<section class="panel">
+<h2>Assessment and completion</h2>
+<ul>
+<li>Complete all five vulnerable-versus-secure comparisons.</li>
+<li>Export the lab's JSON learner evidence report.</li>
+<li>Write a short explanation of the risk and secure design for each exercise.</li>
+<li>Submit the report and reflections to an authorized instructor for review.</li>
+</ul>
+<p><strong>Completion status:</strong> ByteCast catalog enrollment and course-page visits do not certify completion. Lab progress is currently browser-local and self-attested; formal learner identity, synchronized progress and instructor sign-off are future work.</p>
+</section>
+</main>
+<footer>Summit Learning · SUM-SEC-001 · Private training pilot · Return to <a href="../../training_hub/index.html">ByteCast Training Hub</a></footer>
+</div>
+</body>
+</html>
