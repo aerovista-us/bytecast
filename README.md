@@ -20,6 +20,10 @@ ByteCast is the **employee pulse** for AeroVista collaborators: what's new, what
 
 [Open Summit Learning](summit-learning/index.html) — a summit-themed guided learning and progress workspace. See [setup and progress notes](summit-learning/README.md).
 
+### SUM-SEC-001 — Application Security Fundamentals
+
+[Open the ByteCast course](episodes/training_missions/sum_sec_001/index.html) — five synthetic, evidence-backed application-security exercises based on the authorized Jumper audit. The course is listed in the Training Hub Skills lane. Its interactive lab runs separately on NXCore-Mini and requires an instructor-approved private tunnel; the GitHub Pages course page does not expose the lab or any production target.
+
 ## Docs and governance
 - Docs index: `docs/README.md`
 - App shells and ownership: `docs/APP_SHELLS.md`
