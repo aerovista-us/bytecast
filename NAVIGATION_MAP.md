@@ -76,6 +76,7 @@ If you want a runnable-page inventory (paths + GH Pages URLs), use `docs/SITE_MA
 - `../episodes/aerovista_offer_pack/app/index.html` â†’ Offer Pack app
 - `../lift_lab_bytecast_bundle/site/index.html` â†’ Lift Lab training site
 - `../episodes/training_missions/tr_001a_day1_foundations/index.html` â†’ TR-001A (Day 1; Golden Path)
+- `../episodes/training_missions/sum_sec_001/index.html` â†’ SUM-SEC-001 Application Security Fundamentals (optional Skills lane; not a Day 1 gate)
 - `../episodes/training_missions/tr_001_golden_path/index.html` â†’ TR-001 missions pack (**legacy**)
 - `../docs/index.html` â†’ Docs Portal
 - `../seed_bytecast.html` â†’ ByteCast Playlist
