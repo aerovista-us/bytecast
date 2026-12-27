@@ -501,7 +501,7 @@
     "schema": "bytecast-module-manifest-v1",
     "app_id": "training_hub",
     "app_name": "ByteCast",
-    "updated_on": "2026-07-07",
+    "updated_on": "2026-12-27",
     "series": [
       {
         "id": "golden_path_day1",
@@ -572,6 +572,13 @@
         "description": "Supporting shells, docs, and reference training surfaces.",
         "sort_order": 90,
         "lifecycle_section": "reference"
+      },
+      {
+        "id": "application_security_fundamentals",
+        "name": "Application Security Fundamentals",
+        "description": "SUM-SEC-001: five hands-on security exercises based on the authorized Jumper audit, with secure references and evidence-backed retesting.",
+        "sort_order": 65,
+        "lifecycle_section": "skills"
       }
     ],
     "modules": [
@@ -914,6 +921,85 @@
         "canon_path": "docs",
         "launch_label": "Open docs",
         "home_featured": true
+      },
+      {
+        "owner": "Summit Learning",
+        "series_id": "application_security_fundamentals",
+        "canon_path": "episodes/training_missions/sum_sec_001",
+        "id": "sum_sec_001_course",
+        "name": "SUM-SEC-001 · Application Security Fundamentals",
+        "description": "Course overview, learning objectives, five lab modules, access boundaries and instructor assessment.",
+        "category": "course",
+        "sequence": 1,
+        "part_label": "Course overview",
+        "path": "../training_missions/sum_sec_001/index.html",
+        "launch_label": "Open course",
+        "home_featured": true
+      },
+      {
+        "owner": "Summit Learning",
+        "series_id": "application_security_fundamentals",
+        "canon_path": "episodes/training_missions/sum_sec_001",
+        "id": "sum_sec_001_lab_01",
+        "name": "Lab 01 · iframe Sandbox Isolation",
+        "description": "Compare same-origin scripted frames with an opaque-origin sandbox.",
+        "category": "lab",
+        "sequence": 2,
+        "part_label": "Trust boundaries",
+        "path": "../training_missions/sum_sec_001/index.html#lab-01",
+        "launch_label": "Open Lab 01"
+      },
+      {
+        "owner": "Summit Learning",
+        "series_id": "application_security_fundamentals",
+        "canon_path": "episodes/training_missions/sum_sec_001",
+        "id": "sum_sec_001_lab_02",
+        "name": "Lab 02 · eval and new Function",
+        "description": "Recognize dynamic execution and replace it with constrained operations.",
+        "category": "lab",
+        "sequence": 3,
+        "part_label": "Code execution",
+        "path": "../training_missions/sum_sec_001/index.html#lab-02",
+        "launch_label": "Open Lab 02"
+      },
+      {
+        "owner": "Summit Learning",
+        "series_id": "application_security_fundamentals",
+        "canon_path": "episodes/training_missions/sum_sec_001",
+        "id": "sum_sec_001_lab_03",
+        "name": "Lab 03 · innerHTML and XSS",
+        "description": "Compare executable HTML insertion with safe text rendering.",
+        "category": "lab",
+        "sequence": 4,
+        "part_label": "DOM security",
+        "path": "../training_missions/sum_sec_001/index.html#lab-03",
+        "launch_label": "Open Lab 03"
+      },
+      {
+        "owner": "Summit Learning",
+        "series_id": "application_security_fundamentals",
+        "canon_path": "episodes/training_missions/sum_sec_001",
+        "id": "sum_sec_001_lab_04",
+        "name": "Lab 04 · Browser Storage and Identity",
+        "description": "Understand why browser-local state cannot authorize protected actions.",
+        "category": "lab",
+        "sequence": 5,
+        "part_label": "Identity and access",
+        "path": "../training_missions/sum_sec_001/index.html#lab-04",
+        "launch_label": "Open Lab 04"
+      },
+      {
+        "owner": "Summit Learning",
+        "series_id": "application_security_fundamentals",
+        "canon_path": "episodes/training_missions/sum_sec_001",
+        "id": "sum_sec_001_lab_05",
+        "name": "Lab 05 · Third-party Dependency Integrity",
+        "description": "Verify approved script bytes and reject altered dependency fixtures.",
+        "category": "lab",
+        "sequence": 6,
+        "part_label": "Supply-chain security",
+        "path": "../training_missions/sum_sec_001/index.html#lab-05",
+        "launch_label": "Open Lab 05"
       }
     ]
   },
