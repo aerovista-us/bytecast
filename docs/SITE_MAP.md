@@ -61,6 +61,7 @@ Manifest: `training_hub/data/modules.json`
 | Offer Pack App | `episodes/aerovista_offer_pack/app/index.html` | `https://aerovista-us.github.io/bytecast/episodes/aerovista_offer_pack/app/index.html` |
 | Lift Lab Training Site | `lift_lab_bytecast_bundle/site/index.html` | `https://aerovista-us.github.io/bytecast/lift_lab_bytecast_bundle/site/index.html` |
 | TR-001A Day 1 Foundations | `episodes/training_missions/tr_001a_day1_foundations/index.html` | `https://aerovista-us.github.io/bytecast/episodes/training_missions/tr_001a_day1_foundations/index.html` |
+| SUM-SEC-001 Application Security Fundamentals | `episodes/training_missions/sum_sec_001/index.html` | `https://aerovista-us.github.io/bytecast/episodes/training_missions/sum_sec_001/index.html` | Five synthetic labs; interactive runtime remains private on NXCore-Mini |
 | TR-001 Golden Path (legacy) | `episodes/training_missions/tr_001_golden_path/index.html` | `https://aerovista-us.github.io/bytecast/episodes/training_missions/tr_001_golden_path/index.html` |
 | DispatchFlow Revenue Routing Lab | `episodes/training_missions/dispatchflow_sales_workbook.html` | `https://aerovista-us.github.io/bytecast/episodes/training_missions/dispatchflow_sales_workbook.html` |
 | Revenue Engine Training | `episodes/revenue_engine_training/index.html` | `https://aerovista-us.github.io/bytecast/episodes/revenue_engine_training/index.html` |
