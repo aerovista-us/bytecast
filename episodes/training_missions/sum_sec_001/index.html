@@ -20,6 +20,14 @@
 <p>Learn to identify common application security failures, reproduce their impact in a controlled fixture, choose a safer implementation, and verify the correction with evidence.</p>
 <div class="chips"><span class="chip gold">Case Study 001 · Jumper audit</span><span class="chip">5 practical labs</span><span class="chip">Beginner → intermediate</span><span class="chip">Instructor-reviewed pilot</span></div>
 <div class="actions"><a class="primary" href="#lessons">Explore the course</a><a class="secondary" href="http://127.0.0.1:18790/">Open local lab</a></div>
+<section class="panel" aria-labelledby="connection-title">
+<h2 id="connection-title">Connect to the private lab first</h2>
+<p>The exercises run on NXCore-Mini and are not publicly exposed. On your authorized Windows learner workstation, download and run the connection helper below. The instructor must first provision your restricted learner SSH identity.</p>
+<p><a class="secondary" href="./Start-SUM-SEC-001-Lab.ps1" download>Download Windows lab connection helper</a></p>
+<p>Manual connection (after account and key provisioning):</p>
+<pre><code>ssh -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -N -L 18790:127.0.0.1:18790 sumsec-tunnel@100.65.9.94</code></pre>
+<p>Keep the SSH window open while using the labs. Verify the NXCore-Mini host-key fingerprint with the instructor. Never substitute an administrator account or disable host-key verification.</p>
+</section>
 </section>
 <section class="panel">
 <h2>What you will be able to do</h2>
