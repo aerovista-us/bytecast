@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <title>Visual Library — ByteCast</title>
+  <meta name="description" content="Browse and read AeroVista visual learning guides.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./visual-library.css">
+  <script defer src="./visual-library.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../training_hub/index.html" aria-label="ByteCast Training Hub">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span><strong>BYTECAST</strong><small>VISUAL LIBRARY</small></span>
+    </a>
+    <a class="back-link" href="../training_hub/index.html">← Training Hub</a>
+  </header>
+  <main id="main" class="page">
+    <section class="intro">
+      <p class="eyebrow">Browse · Read · Learn</p>
+      <h1>Visual Library</h1>
+      <p class="lede">Explore diagrams and infographics from across AeroVista. Select any card to read it full size.</p>
+      <label class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <span class="sr-only">Search infographics</span>
+        <input id="search" type="search" placeholder="Search by title or filename…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <p id="library-status" class="library-status" aria-live="polite">Loading visual guides…</p>
+    </section>
+    <section id="library" class="library" aria-label="Infographics"></section>
+    <p id="empty-state" class="empty-state" hidden>No infographics match that search.</p>
+    <p id="error-state" class="error-state" hidden>Could not load the visual library. Try refreshing the page.</p>
+  </main>
+
+  <dialog id="reader" class="reader" aria-label="Infographic reader">
+    <div class="reader-bar">
+      <div class="reader-title">
+        <p class="eyebrow">VISUAL LIBRARY</p>
+        <h2 id="reader-heading">Infographic</h2>
+      </div>
+      <div class="reader-actions">
+        <button id="previous" class="icon-btn" type="button" aria-label="Previous infographic" title="Previous (←)">←</button>
+        <span id="reader-count" class="reader-count"></span>
+        <button id="next" class="icon-btn" type="button" aria-label="Next infographic" title="Next (→)">→</button>
+        <span class="action-divider"></span>
+        <button id="zoom-out" class="icon-btn" type="button" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <span id="zoom-level" class="zoom-level">100%</span>
+        <button id="zoom-in" class="icon-btn" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        <button id="zoom-reset" class="text-btn" type="button">Fit</button>
+        <a id="open-original" class="text-btn" target="_blank" rel="noopener">Open original ↗</a>
+        <button id="close-reader" class="close-btn" type="button" aria-label="Close reader" title="Close (Esc)">×</button>
+      </div>
+    </div>
+    <div id="stage" class="stage" aria-label="Image area. Drag to pan when zoomed in.">
+      <img id="reader-image" alt="">
+    </div>
+    <p class="reader-hint">Scroll or use + / − to zoom · Drag to pan · Arrow keys to browse</p>
+  </dialog>
+</body>
+</html>
