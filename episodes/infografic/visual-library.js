@@ -1,0 +1,26 @@
+(()=>{"use strict";
+const API="https://api.github.com/repos/aerovista-us/bytecast/contents/episodes/infografic?ref=main";
+const imageExtensions=/\.(?:png|jpe?g|webp|gif|avif)$/i;
+const library=document.querySelector("#library"),search=document.querySelector("#search"),status=document.querySelector("#library-status");
+const empty=document.querySelector("#empty-state"),error=document.querySelector("#error-state"),dialog=document.querySelector("#reader"),image=document.querySelector("#reader-image"),stage=document.querySelector("#stage");
+const heading=document.querySelector("#reader-heading"),count=document.querySelector("#reader-count"),zoomLevel=document.querySelector("#zoom-level"),original=document.querySelector("#open-original");
+const prev=document.querySelector("#previous"),next=document.querySelector("#next");
+let all=[],visible=[],active=0,zoom=1,panX=0,panY=0,drag=null;
+const titleFor=name=>name.replace(/\.[^.]+$/,"").replace(/[._-]+/g," ").replace(/\s+/g," ").trim().replace(/\b\w/g,c=>c.toUpperCase());
+function safeUrl(path){return path.split("/").map(encodeURIComponent).join("/")}
+function render(){const query=search.value.trim().toLowerCase();visible=all.filter(item=>item.title.toLowerCase().includes(query)||item.name.toLowerCase().includes(query));library.replaceChildren();for(const item of visible){const button=document.createElement("button");button.className="card";button.type="button";button.setAttribute("aria-label","Read "+item.title);const thumb=document.createElement("span");thumb.className="thumb";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=item.url;img.alt="";thumb.append(img);const copy=document.createElement("span");copy.className="card-copy";const kicker=document.createElement("span");kicker.className="card-kicker";kicker.textContent="Visual guide";const h=document.createElement("h2");h.textContent=item.title;const file=document.createElement("p");file.textContent=item.name;copy.append(kicker,h,file);button.append(thumb,copy);button.addEventListener("click",()=>openAt(visible.indexOf(item)));library.append(button)}empty.hidden=visible.length!==0;status.textContent=query?visible.length+" of "+all.length+" guides":all.length+" visual guides"}
+function resetTransform(){zoom=1;panX=0;panY=0;applyTransform()}
+function applyTransform(){image.style.transform="translate("+panX+"px,"+panY+"px) scale("+zoom+")";zoomLevel.textContent=Math.round(zoom*100)+"%";stage.style.cursor=zoom>1?"grab":"default"}
+function show(index){if(!visible.length)return;active=(index+visible.length)%visible.length;const item=visible[active];heading.textContent=item.title;count.textContent=(active+1)+" / "+visible.length;image.alt=item.title;image.src=item.url;original.href=item.url;prev.disabled=visible.length<2;next.disabled=visible.length<2;resetTransform()}
+function openAt(index){show(index);if(!dialog.open)dialog.showModal()}
+async function load(){try{const response=await fetch(API,{headers:{Accept:"application/vnd.github+json"}});if(!response.ok)throw new Error("Catalog request failed: "+response.status);const files=await response.json();all=files.filter(file=>file.type==="file"&&imageExtensions.test(file.name)).map(file=>({name:file.name,title:titleFor(file.name),url:"../../"+safeUrl(file.path)})).sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true,sensitivity:"base"}));render();if(!all.length)status.textContent="No image files found in this folder."}catch(err){status.textContent="";error.hidden=false;console.error(err)}}
+search.addEventListener("input",render);document.querySelector("#close-reader").addEventListener("click",()=>dialog.close());prev.addEventListener("click",()=>show(active-1));next.addEventListener("click",()=>show(active+1));
+function setZoom(value){zoom=Math.max(1,Math.min(5,value));if(zoom===1){panX=0;panY=0}applyTransform()}
+document.querySelector("#zoom-in").addEventListener("click",()=>setZoom(zoom*1.25));document.querySelector("#zoom-out").addEventListener("click",()=>setZoom(zoom/1.25));document.querySelector("#zoom-reset").addEventListener("click",resetTransform);
+stage.addEventListener("wheel",event=>{if(!dialog.open)return;event.preventDefault();setZoom(zoom*(event.deltaY<0?1.12:1/1.12))},{passive:false});
+stage.addEventListener("pointerdown",event=>{if(zoom===1)return;drag={x:event.clientX-panX,y:event.clientY-panY};stage.classList.add("dragging");stage.setPointerCapture(event.pointerId)});
+stage.addEventListener("pointermove",event=>{if(!drag)return;panX=event.clientX-drag.x;panY=event.clientY-drag.y;applyTransform()});
+for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>{drag=null;stage.classList.remove("dragging")});
+document.addEventListener("keydown",event=>{if(event.key==="/"&&document.activeElement!==search&&!dialog.open){event.preventDefault();search.focus()}if(!dialog.open)return;if(event.key==="ArrowLeft"){event.preventDefault();show(active-1)}if(event.key==="ArrowRight"){event.preventDefault();show(active+1)}if(event.key==="+"||event.key==="=")setZoom(zoom*1.25);if(event.key==="-")setZoom(zoom/1.25)});
+load();
+})();
